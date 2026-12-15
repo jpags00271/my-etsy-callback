@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Code Page</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+  h1 { font-size: 1.6em; }
+  .label { font-weight: bold; margin-top: 18px; }
+  .value { font-family: Menlo, Consolas, monospace; background: #f4f4f4; border: 1px solid #ccc; border-radius: 6px; padding: 10px; word-break: break-all; user-select: all; -webkit-user-select: all; }
+  .note { margin-top: 32px; font-size: 0.95em; color: #555; border-top: 1px solid #ddd; padding-top: 12px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Your Code Page</h1>
+
+<div id="codeSection" class="hidden">
+  <p>Code received.</p>
+  <div class="label">Your code</div>
+  <div class="value" id="codeBox"></div>
+  <div class="label">State</div>
+  <div class="value" id="stateBox"></div>
+</div>
+
+<div id="errorSection" class="hidden">
+  <div class="label">Error</div>
+  <div class="value" id="errorBox"></div>
+  <div id="detailsSection" class="hidden">
+    <div class="label">Details</div>
+    <div class="value" id="detailsBox"></div>
+  </div>
+</div>
+
+<p id="noCode" class="hidden">No code received. This is normal if you opened this page directly.</p>
+
+<p class="note">This page stores nothing and sends nothing anywhere. Copy the code above back to Claude. It works once and expires in a few minutes.</p>
+
+<script>
+  var params = new URLSearchParams(window.location.search);
+  function cut(v) { return v === null ? null : v.slice(0, 2000); }
+  var code = cut(params.get("code"));
+  var state = cut(params.get("state"));
+  var error = cut(params.get("error"));
+  var details = cut(params.get("error_description"));
+  if (code) {
+    document.getElementById("codeBox").textContent = code;
+    document.getElementById("stateBox").textContent = state || "";
+    document.getElementById("codeSection").classList.remove("hidden");
+  }
+  if (error) {
+    document.getElementById("errorBox").textContent = error;
+    if (details) {
+      document.getElementById("detailsBox").textContent = details;
+      document.getElementById("detailsSection").classList.remove("hidden");
+    }
+    document.getElementById("errorSection").classList.remove("hidden");
+  }
+  if (!code && !error) {
+    document.getElementById("noCode").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
